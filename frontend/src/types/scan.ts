@@ -70,3 +70,17 @@ export interface HealthResponse {
   model_loaded: boolean;
   model_version: string | null;
 }
+
+export interface ScanTextRequest {
+  text: string;
+  max_urls?: number;
+}
+
+export interface ScanTextResponse {
+  extracted_count: number;
+  scanned_count: number;
+  highest_verdict: Verdict | null;
+  summary_counts: Record<string, number>;
+  results: ScanResponse[];
+  latency_ms: number;
+}

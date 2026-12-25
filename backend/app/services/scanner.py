@@ -6,7 +6,10 @@ import logging
 import time
 import uuid
 
+from linkshield_ml.parsing.text_extractor import extract_urls_from_text
+
 from app.core.config import Settings
+from app.core.exceptions import InvalidURLError
 from app.core.logging import redact_url_for_logging
 from app.core.model_loader import ModelBundle
 from app.core.security import validate_and_parse_url
@@ -16,6 +19,7 @@ from app.schemas.scan import (
     ModelScores,
     ScanMetadata,
     ScanResponse,
+    ScanTextResponse,
     Thresholds,
 )
 from app.services.ensemble_service import score_ensemble
@@ -89,5 +93,49 @@ def scan_url(raw_url: str, bundle: ModelBundle, settings: Settings) -> ScanRespo
             feature_version=bundle.feature_version,
             llm_invoked=llm_invoked,
         ),
+        latency_ms=latency_ms,
+    )
+
+
+_VERDICT_SEVERITY = {"Safe": 0, "Suspicious": 1, "High Risk": 2}
+
+
+def scan_text_urls(
+    raw_text: str,
+    bundle: ModelBundle,
+    settings: Settings,
+    *,
+    max_urls: int = 25,
+) -> ScanTextResponse:
+    """Safely extract URLs from pasted email/message text and triage each offline."""
+    start = time.perf_counter()
+    extracted = extract_urls_from_text(raw_text, max_urls=max_urls)
+
+    results: list[ScanResponse] = []
+    for candidate in extracted:
+        try:
+            results.append(scan_url(candidate, bundle, settings))
+        except InvalidURLError:
+            continue
+
+    results.sort(key=lambda r: r.risk_probability, reverse=True)
+    summary_counts = {
+        "Safe": sum(1 for r in results if r.verdict == "Safe"),
+        "Suspicious": sum(1 for r in results if r.verdict == "Suspicious"),
+        "High Risk": sum(1 for r in results if r.verdict == "High Risk"),
+    }
+    highest_verdict = (
+        max(results, key=lambda r: _VERDICT_SEVERITY[r.verdict]).verdict
+        if results
+        else None
+    )
+
+    latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
+    return ScanTextResponse(
+        extracted_count=len(extracted),
+        scanned_count=len(results),
+        highest_verdict=highest_verdict,
+        summary_counts=summary_counts,
+        results=results,
         latency_ms=latency_ms,
     )

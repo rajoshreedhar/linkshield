@@ -31,6 +31,22 @@ Scores a submitted URL using zero-network lexical analysis.
 ### Response (`200 OK`)
 Returns `scan_id`, `submitted_url`, `verdict` (`Safe` | `Suspicious` | `High Risk`), `risk_probability` (`[0, 1]`), `confidence_label` (`Low` | `Moderate` | `High`), `model_scores` (`lightgbm`, `cnn`, `ensemble`), `thresholds` (`suspicious`, `high_risk`), `features` (10 summary lexical indicators), `attributions` (top-6 LightGBM TreeSHAP features), `explanation` (`generated` | `fallback` | `not_required` | `unavailable`), `metadata` (`model_version`, `feature_version`, `llm_invoked`), and `latency_ms`.
 
+## `POST /scan-text`
+
+Safely extracts all URLs (including analyst-defanged `hxxp://` and `[.]` links) from pasted email bodies or message logs strictly in memory and triages each using the zero-network pipeline.
+
+### Request
+```json
+{
+  "text": "Review https://example.com/docs or hxxp://paypal[.]com@192.168.1.50/login",
+  "max_urls": 25
+}
+```
+- `text`: required string (`1 <= len <= 20000`). `max_urls`: integer `1..50` (default `25`).
+
+### Response (`200 OK`)
+Returns `extracted_count`, `scanned_count`, `highest_verdict`, `summary_counts` (`Safe`, `Suspicious`, `High Risk`), `results` (array of `ScanResponse` sorted by descending `risk_probability`), and `latency_ms`.
+
 ## `GET /audit-metrics`
 
 Serves the precomputed versioned random-vs-grouped leakage evaluation report (`ml/artifacts/audit_metrics.json`). Never recalculates evaluation per request and never exposes raw URLs.

@@ -69,3 +69,18 @@ class ScanResponse(BaseModel):
     explanation: Explanation
     metadata: ScanMetadata
     latency_ms: float = Field(ge=0.0)
+
+
+class ScanTextRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=1, max_length=20000)
+    max_urls: int = Field(default=25, ge=1, le=50)
+
+
+class ScanTextResponse(BaseModel):
+    extracted_count: int = Field(ge=0)
+    scanned_count: int = Field(ge=0)
+    highest_verdict: Literal["Safe", "Suspicious", "High Risk"] | None
+    summary_counts: dict[str, int]
+    results: list[ScanResponse]
+    latency_ms: float = Field(ge=0.0)

@@ -1,6 +1,12 @@
 import { API_BASE_URL, REQUEST_TIMEOUT_MS } from "@/lib/constants";
 import type { AuditMetricsResponse } from "@/types/audit";
-import type { HealthResponse, ScanRequest, ScanResponse } from "@/types/scan";
+import type {
+  HealthResponse,
+  ScanRequest,
+  ScanResponse,
+  ScanTextRequest,
+  ScanTextResponse,
+} from "@/types/scan";
 
 export class ApiClientError extends Error {
   readonly code: string;
@@ -63,6 +69,13 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function scanUrlRequest(payload: ScanRequest): Promise<ScanResponse> {
   return fetchJson<ScanResponse>("/scan-url", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function scanTextRequest(payload: ScanTextRequest): Promise<ScanTextResponse> {
+  return fetchJson<ScanTextResponse>("/scan-text", {
     method: "POST",
     body: JSON.stringify(payload),
   });
