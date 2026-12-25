@@ -1282,12 +1282,12 @@ curl http://localhost:8000/audit-metrics
 curl http://localhost:8000/health
 ```
 
-Definition of Done: - \[ \] Models load once at startup. - \[ \]
-LightGBM and ONNX inference work. - \[ \] Training and inference feature
-pipelines match. - \[ \] Calibration and thresholding work. - \[ \] SHAP
-output is valid and accurately labelled. - \[ \] API schemas match the
-contract. - \[ \] Audit endpoint serves versioned metrics. - \[ \]
-Zero-network tests pass. - \[ \] Core scanning works without an LLM key.
+Definition of Done: - \[x\] Models load once at startup. - \[x\]
+LightGBM and ONNX inference work. - \[x\] Training and inference feature
+pipelines match. - \[x\] Calibration and thresholding work. - \[x\] SHAP
+output is valid and accurately labelled. - \[x\] API schemas match the
+contract. - \[x\] Audit endpoint serves versioned metrics. - \[x\]
+Zero-network tests pass. - \[x\] Core scanning works without an LLM key.
 
 Commit:
 
