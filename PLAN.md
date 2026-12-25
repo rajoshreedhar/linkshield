@@ -1603,12 +1603,12 @@ URL. 3. Verify API response and verdict. 4. Inspect SHAP attribution and
 explanation. 5. Inspect audit metrics. 6. Repeat without LLM
 credentials. 7. Test mobile and desktop viewports.
 
-Definition of Done: - \[ \] Next.js application works. - \[ \] Design
-tokens and bento layout implemented. - \[ \] Scanner and backend
-integration work. - \[ \] Verdict, SHAP, explanation and audit panels
-work. - \[ \] Loading, empty and error states work. - \[ \] No
-horizontal overflow at target viewports. - \[ \] Components remain
-modular and below 200 lines. - \[ \] TypeScript, lint and production
+Definition of Done: - \[x\] Next.js application works. - \[x\] Design
+tokens and bento layout implemented. - \[x\] Scanner and backend
+integration work. - \[x\] Verdict, SHAP, explanation and audit panels
+work. - \[x\] Loading, empty and error states work. - \[x\] No
+horizontal overflow at target viewports. - \[x\] Components remain
+modular and below 200 lines. - \[x\] TypeScript, lint and production
 build pass.
 
 Commit:

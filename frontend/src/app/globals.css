@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #090b10;
+  --bg-surface: #11151d;
+  --bg-elevated: #171d28;
+  --bg-hover: #1d2532;
+  --border-default: #252d3a;
+  --border-subtle: #1b2330;
+  --text-primary: #f1f5f9;
+  --text-secondary: #a1acbc;
+  --text-muted: #64748b;
+  --accent: #8b9cfb;
+
+  --risk-safe-bg: #0d2a20;
+  --risk-safe-text: #34d399;
+  --risk-safe-border: #14532d;
+
+  --risk-suspicious-bg: #30220e;
+  --risk-suspicious-text: #fbbf24;
+  --risk-suspicious-border: #854d0e;
+
+  --risk-high-bg: #35151b;
+  --risk-high-text: #fb7185;
+  --risk-high-border: #9f1239;
+}
+
+@theme inline {
+  --color-bg-main: var(--bg-main);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
+  --color-surface-hover: var(--bg-hover);
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+
+  --color-safe-bg: var(--risk-safe-bg);
+  --color-safe-text: var(--risk-safe-text);
+  --color-safe-border: var(--risk-safe-border);
+
+  --color-suspicious-bg: var(--risk-suspicious-bg);
+  --color-suspicious-text: var(--risk-suspicious-text);
+  --color-suspicious-border: var(--risk-suspicious-border);
+
+  --color-high-bg: var(--risk-high-bg);
+  --color-high-text: var(--risk-high-text);
+  --color-high-border: var(--risk-high-border);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
