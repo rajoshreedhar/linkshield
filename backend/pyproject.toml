@@ -1,0 +1,10 @@
+[project]
+name = "linkshield-backend"
+version = "1.0.0"
+description = "Zero-network FastAPI inference engine for LinkShield"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v"
