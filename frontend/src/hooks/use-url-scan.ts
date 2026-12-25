@@ -1,0 +1,131 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ApiClientError,
+  fetchAuditMetrics,
+  fetchHealthStatus,
+  scanUrlRequest,
+} from "@/lib/api";
+import { MAX_URL_LENGTH } from "@/lib/constants";
+import type { AuditMetricsResponse } from "@/types/audit";
+import type { HealthResponse, ScanResponse } from "@/types/scan";
+
+export interface UseUrlScanState {
+  url: string;
+  setUrl: (value: string) => void;
+  result: ScanResponse | null;
+  isScanning: boolean;
+  scanError: string | null;
+  audit: AuditMetricsResponse | null;
+  auditLoading: boolean;
+  auditError: string | null;
+  health: HealthResponse | null;
+  submitScan: (overrideUrl?: string) => Promise<void>;
+  clearScan: () => void;
+  retryAudit: () => Promise<void>;
+}
+
+export function useUrlScan(): UseUrlScanState {
+  const [url, setUrl] = useState("");
+  const [result, setResult] = useState<ScanResponse | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanError, setScanError] = useState<string | null>(null);
+
+  const [audit, setAudit] = useState<AuditMetricsResponse | null>(null);
+  const [auditLoading, setAuditLoading] = useState(true);
+  const [auditError, setAuditError] = useState<string | null>(null);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+
+  const inFlightRef = useRef(false);
+
+  const loadAuditAndHealth = useCallback(async () => {
+    setAuditLoading(true);
+    setAuditError(null);
+    const [auditRes, healthRes] = await Promise.allSettled([
+      fetchAuditMetrics(),
+      fetchHealthStatus(),
+    ]);
+
+    if (auditRes.status === "fulfilled") {
+      setAudit(auditRes.value);
+    } else {
+      const msg =
+        auditRes.reason instanceof ApiClientError
+          ? auditRes.reason.message
+          : "Could not load evaluation audit metrics.";
+      setAuditError(msg);
+    }
+
+    if (healthRes.status === "fulfilled") {
+      setHealth(healthRes.value);
+    } else {
+      setHealth({ status: "offline", model_loaded: false, model_version: null });
+    }
+    setAuditLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void loadAuditAndHealth();
+  }, [loadAuditAndHealth]);
+
+  const submitScan = useCallback(
+    async (overrideUrl?: string) => {
+      if (inFlightRef.current) return;
+
+      const candidate = (overrideUrl ?? url).trim();
+      if (!candidate) {
+        setScanError("Enter a URL to analyze.");
+        return;
+      }
+      if (candidate.length > MAX_URL_LENGTH) {
+        setScanError(`URL exceeds the maximum length of ${MAX_URL_LENGTH} characters.`);
+        return;
+      }
+
+      if (overrideUrl !== undefined) {
+        setUrl(overrideUrl);
+      }
+
+      inFlightRef.current = true;
+      setIsScanning(true);
+      setScanError(null);
+
+      try {
+        const response = await scanUrlRequest({ url: candidate });
+        setResult(response);
+      } catch (err) {
+        const msg =
+          err instanceof ApiClientError
+            ? err.message
+            : "An unexpected error occurred while scanning the URL.";
+        setScanError(msg);
+      } finally {
+        inFlightRef.current = false;
+        setIsScanning(false);
+      }
+    },
+    [url],
+  );
+
+  const clearScan = useCallback(() => {
+    setUrl("");
+    setResult(null);
+    setScanError(null);
+  }, []);
+
+  return {
+    url,
+    setUrl,
+    result,
+    isScanning,
+    scanError,
+    audit,
+    auditLoading,
+    auditError,
+    health,
+    submitScan,
+    clearScan,
+    retryAudit: loadAuditAndHealth,
+  };
+}
