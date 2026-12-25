@@ -1,0 +1,10 @@
+model_version: "1.0.0"
+feature_version: "1.0.0"
+n_splits: 5
+test_fold_index: 0
+seed: 42
+alpha_grid_steps: 21
+thresholds:
+  suspicious_max_fpr: 0.05
+  high_risk_max_fpr: 0.01
+  min_recall_objective: 0.80
