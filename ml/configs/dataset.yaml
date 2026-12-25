@@ -1,0 +1,9 @@
+dataset_version: "linkshield-synthetic-v1"
+seed: 42
+num_entities: 800
+min_urls_per_entity: 3
+max_urls_per_entity: 9
+phishing_entity_ratio: 0.45
+output_path: "data/processed/sample_urls.csv"
+source_tag: "synthetic_v1"
+note: "Synthetic dataset for pipeline validation and testing only; never claim real-world phishing detection performance from synthetic data."

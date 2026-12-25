@@ -915,11 +915,11 @@ python scripts/validate_dataset.py
 pytest tests/ -v
 ```
 
-Definition of Done: - \[ \] Monorepo and Python environment work. - \[
-\] Parser operates offline. - \[ \] Runtime suffix-list fetching is
-disabled. - \[ \] Effective entity extraction works. - \[ \] Features
-are deterministic. - \[ \] Synthetic data generation is reproducible. -
-\[ \] Dataset validation passes. - \[ \] Unit tests pass.
+Definition of Done: - \[x\] Monorepo and Python environment work. - \[x\]
+Parser operates offline. - \[x\] Runtime suffix-list fetching is
+disabled. - \[x\] Effective entity extraction works. - \[x\] Features
+are deterministic. - \[x\] Synthetic data generation is reproducible. -
+\[x\] Dataset validation passes. - \[x\] Unit tests pass.
 
 Commit:
 
