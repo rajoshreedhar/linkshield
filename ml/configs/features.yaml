@@ -1,0 +1,43 @@
+feature_version: "1.0.0"
+model_features:
+  # URL structure
+  - url_length
+  - hostname_length
+  - path_length
+  - query_length
+  - fragment_length
+  - dot_count
+  - hyphen_count
+  - underscore_count
+  - digit_count
+  - special_char_count
+  - digit_ratio
+  - uppercase_ratio
+  - has_https
+  - has_non_standard_port
+  # Domain structure
+  - subdomain_count
+  - registrable_domain_length
+  - tld_length
+  - domain_entropy
+  - subdomain_entropy
+  - has_punycode
+  - has_non_ascii_host
+  - mixed_script_host
+  - has_ip_host
+  - has_userinfo
+  - hyphen_in_domain_count
+  - digit_in_domain_count
+  # Path and query
+  - path_entropy
+  - query_entropy
+  - path_segment_count
+  - query_param_count
+  - suspicious_char_count
+  - encoded_char_count
+  - suspicious_keyword_count
+  # Trust-boundary heuristics
+  - brand_mismatch_indicator
+  - embedded_credential_indicator
+  - is_shortener
+  - shared_hosting_indicator
