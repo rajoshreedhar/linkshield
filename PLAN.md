@@ -1127,11 +1127,11 @@ python scripts/evaluate_final.py
 pytest tests/ -v
 ```
 
-Definition of Done: - \[ \] LightGBM and CNN train successfully. - \[ \]
-Grouped validation has no entity overlap. - \[ \] Calibration and
-ensemble fitting avoid test leakage. - \[ \] Thresholds and operating
-limitations are documented. - \[ \] Leakage audit is generated. - \[ \]
-ONNX export and parity tests pass. - \[ \] Artifact manifest and final
+Definition of Done: - \[x\] LightGBM and CNN train successfully. - \[x\]
+Grouped validation has no entity overlap. - \[x\] Calibration and
+ensemble fitting avoid test leakage. - \[x\] Thresholds and operating
+limitations are documented. - \[x\] Leakage audit is generated. - \[x\]
+ONNX export and parity tests pass. - \[x\] Artifact manifest and final
 test report exist.
 
 Commit:

@@ -1,0 +1,90 @@
+{
+  "model_version": "1.0.0",
+  "evaluation_dataset": "linkshield-synthetic-v1",
+  "grouping_column": "effective_entity",
+  "random_split": {
+    "split_strategy": "stratified_random",
+    "pr_auc": 0.999944,
+    "roc_auc": 0.999953,
+    "fpr_at_tpr": {
+      "0.90": 0.0,
+      "0.95": 0.0,
+      "0.99": 0.000947
+    },
+    "threshold": 0.01
+  },
+  "grouped_split": {
+    "split_strategy": "stratified_group_kfold",
+    "group_column": "effective_entity",
+    "pr_auc": 0.999944,
+    "roc_auc": 0.999953,
+    "fpr_at_tpr": {
+      "0.90": 0.0,
+      "0.95": 0.0,
+      "0.99": 0.0
+    },
+    "threshold": 0.01
+  },
+  "leakage_audit": {
+    "overlapping_entities": 0,
+    "random_split_overlap_count": 424,
+    "grouped_split_overlap_count": 0,
+    "random_split_sample_overlap_count": 772,
+    "interpretation": "Random splitting can overestimate generalization when related URLs from the same effective_entity appear in both training and validation partitions. Entity-grouped evaluation enforces zero entity overlap to measure unseen-entity generalization."
+  },
+  "training_metadata": {
+    "dataset_size": 3862,
+    "unique_entities": 587,
+    "fold_count": 5,
+    "calibration_method": "isotonic"
+  },
+  "group_size_distribution": {
+    "unique_entities": 587,
+    "min_group_size": 3,
+    "median_group_size": 6.0,
+    "mean_group_size": 6.579216354344123,
+    "max_group_size": 129
+  },
+  "fold_distribution": [
+    {
+      "fold": 0,
+      "train_size": 3088,
+      "val_size": 774,
+      "train_unique_entities": 480,
+      "val_unique_entities": 107,
+      "val_positive_rate": 0.45478
+    },
+    {
+      "fold": 1,
+      "train_size": 3088,
+      "val_size": 774,
+      "train_unique_entities": 485,
+      "val_unique_entities": 102,
+      "val_positive_rate": 0.450904
+    },
+    {
+      "fold": 2,
+      "train_size": 3089,
+      "val_size": 773,
+      "train_unique_entities": 463,
+      "val_unique_entities": 124,
+      "val_positive_rate": 0.454075
+    },
+    {
+      "fold": 3,
+      "train_size": 3089,
+      "val_size": 773,
+      "train_unique_entities": 460,
+      "val_unique_entities": 127,
+      "val_positive_rate": 0.452781
+    },
+    {
+      "fold": 4,
+      "train_size": 3094,
+      "val_size": 768,
+      "train_unique_entities": 460,
+      "val_unique_entities": 127,
+      "val_positive_rate": 0.454427
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "model_version": "1.0.0",
+  "feature_version": "1.0.0",
+  "dataset_version": "linkshield-synthetic-v1",
+  "seed": 42,
+  "validation_strategy": "stratified_group_kfold",
+  "grouping_column": "effective_entity",
+  "lightgbm_model": "lightgbm/model.txt",
+  "cnn_model": "cnn/linkshield_cnn.onnx",
+  "lightgbm_calibration": "calibration/lightgbm.json",
+  "cnn_calibration": "calibration/cnn.json",
+  "calibration": "calibration/ensemble.json",
+  "ensemble_weight": 0.05,
+  "thresholds": "thresholds/production.json",
+  "feature_schema": "feature_schema.json",
+  "character_vocabulary": "cnn/vocabulary.json",
+  "audit_report": "audit_metrics.json",
+  "sequence_length": 256,
+  "checksums": {
+    "lightgbm/model.txt": "d880d84d8aa6b35e61d5e5c3c00c0186d87c82ee66e6b2956014cf6a0eb277db",
+    "cnn/linkshield_cnn.onnx": "312b6ff3ca6dfc289ae9665251961f8646cbf27a3b0890121e53c712b2812bd5",
+    "calibration/lightgbm.json": "70b51f84073fcac5c98fa51ed7515631fb7efd335d801c39843b4667b12a2097",
+    "calibration/cnn.json": "0bc6910248431e3cc2f3f9537001ec6e241a508a2632d29b19f79b707c36f0bd",
+    "calibration/ensemble.json": "c26eff7e0dc59b943674b6681621173a7bd0b6b5c22a30cef9deec77e6701a04",
+    "thresholds/production.json": "040a5d2554ee2f1b0f17811527ed55cbdfe8efdb0b319071aabf912780ec40d7",
+    "feature_schema.json": "340eb4d53bd2b07490b720d2200806eeeea593ff84b435dcdbb002a94e2ff42b",
+    "cnn/vocabulary.json": "077ee03629384c69a1d14eb2d236c2b01c9959aedac2c099004a976ec49db28c",
+    "audit_metrics.json": "b0243432a0ca9609ba2420fda482d6dca313eebc21f6fc74f0d6250d1f9a5694"
+  },
+  "training_config": {
+    "lightgbm": {
+      "objective": "binary",
+      "metric": [
+        "binary_logloss",
+        "auc"
+      ],
+      "learning_rate": 0.05,
+      "n_estimators": 300,
+      "num_leaves": 31,
+      "max_depth": -1,
+      "min_child_samples": 30,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.0,
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbose": -1
+    },
+    "cnn": {
+      "sequence_length": 256,
+      "embedding_dim": 32,
+      "conv1_channels": 64,
+      "conv1_kernel": 3,
+      "conv2_channels": 128,
+      "conv2_kernel": 5,
+      "dense_units": 64,
+      "dropout": 0.3,
+      "batch_size": 128,
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "seed": 42,
+      "truncation_policy": "right"
+    },
+    "ensemble": {
+      "model_version": "1.0.0",
+      "feature_version": "1.0.0",
+      "n_splits": 5,
+      "test_fold_index": 0,
+      "seed": 42,
+      "alpha_grid_steps": 21,
+      "thresholds": {
+        "suspicious_max_fpr": 0.05,
+        "high_risk_max_fpr": 0.01,
+        "min_recall_objective": 0.8
+      }
+    }
+  },
+  "dependency_versions": {
+    "lightgbm": "4.7.0",
+    "torch": "2.16.0+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0",
+    "scikit-learn": "1.10.0",
+    "tldextract": "5.4.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "model_version": "1.0.0",
+  "feature_version": "1.0.0",
+  "dataset_version": "linkshield-synthetic-v1",
+  "disclaimer": "Metrics below were measured on the untouched group-disjoint test partition of 'linkshield-synthetic-v1'. Synthetic dataset metrics verify pipeline correctness and must not be presented as real-world phishing detection performance.",
+  "split_metadata": {
+    "strategy": "stratified_group_kfold_holdout",
+    "group_column": "effective_entity",
+    "dev_rows": 3862,
+    "test_rows": 964,
+    "dev_unique_entities": 587,
+    "test_unique_entities": 151,
+    "dev_positive_rate": 0.453392,
+    "test_positive_rate": 0.452282,
+    "entity_overlap": 0
+  },
+  "thresholds": {
+    "suspicious": 0.01,
+    "high_risk": 0.0235,
+    "limitations": []
+  },
+  "test_verdict_distribution": {
+    "Safe": 518,
+    "Suspicious": 0,
+    "High Risk": 446
+  },
+  "lightgbm_test_metrics": {
+    "pr_auc": 0.990786,
+    "roc_auc": 0.996147,
+    "precision": 0.977578,
+    "recall": 1.0,
+    "fpr": 0.018939,
+    "fpr_at_tpr": {
+      "0.90": 0.007576,
+      "0.95": 0.007576,
+      "0.99": 0.007576
+    },
+    "brier_score": 0.00894,
+    "log_loss": 0.087148,
+    "ece": 0.0092,
+    "threshold": 0.01,
+    "confusion_matrix": {
+      "tn": 518,
+      "fp": 10,
+      "fn": 0,
+      "tp": 436
+    }
+  },
+  "cnn_onnx_test_metrics": {
+    "pr_auc": 0.999969,
+    "roc_auc": 0.999987,
+    "precision": 0.993166,
+    "recall": 1.0,
+    "fpr": 0.005682,
+    "fpr_at_tpr": {
+      "0.90": 0.0,
+      "0.95": 0.0,
+      "0.99": 0.0
+    },
+    "brier_score": 0.001446,
+    "log_loss": 0.004093,
+    "ece": 0.000817,
+    "threshold": 0.01,
+    "confusion_matrix": {
+      "tn": 525,
+      "fp": 3,
+      "fn": 0,
+      "tp": 436
+    }
+  },
+  "ensemble_test_metrics": {
+    "pr_auc": 0.999984,
+    "roc_auc": 0.999993,
+    "precision": 0.977578,
+    "recall": 1.0,
+    "fpr": 0.018939,
+    "fpr_at_tpr": {
+      "0.90": 0.0,
+      "0.95": 0.0,
+      "0.99": 0.0
+    },
+    "brier_score": 0.001446,
+    "log_loss": 0.004422,
+    "ece": 0.001123,
+    "threshold": 0.01,
+    "confusion_matrix": {
+      "tn": 518,
+      "fp": 10,
+      "fn": 0,
+      "tp": 436
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "suspicious": 0.01,
+  "high_risk": 0.0235,
+  "policy": {
+    "suspicious_max_fpr": 0.05,
+    "high_risk_max_fpr": 0.01,
+    "min_recall_objective": 0.8
+  },
+  "validation_operating_points": {
+    "suspicious": {
+      "fpr": 0.015159,
+      "tpr": 1.0,
+      "budget_met": true
+    },
+    "high_risk": {
+      "fpr": 0.009474,
+      "tpr": 0.999429,
+      "budget_met": true
+    }
+  },
+  "limitations": []
+}
