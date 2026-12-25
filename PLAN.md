@@ -1751,12 +1751,12 @@ npm run lint
 npm run build
 ```
 
-Definition of Done: - \[ \] Backend Docker image builds and starts. - \[
-\] Model artifacts load in Docker. - \[ \] Health endpoint works. - \[
-\] Frontend production build succeeds. - \[ \] CORS and environment
-variables are configured. - \[ \] Secrets are protected. - \[ \] Threat,
-model and dataset cards exist. - \[ \] README contains reproducible
-setup instructions. - \[ \] Deployed end-to-end scan works. - \[ \]
+Definition of Done: - \[ \] Backend Docker image builds and starts (Dockerfile ready; Docker daemon not installed on local machine). - \[ \]
+Model artifacts load in Docker. - \[x\] Health endpoint works. - \[x\]
+Frontend production build succeeds. - \[x\] CORS and environment
+variables are configured. - \[x\] Secrets are protected. - \[x\] Threat,
+model and dataset cards exist. - \[x\] README contains reproducible
+setup instructions. - \[ \] Deployed end-to-end scan works (pending cloud deployment). - \[x\]
 Zero-network guarantees are retested.
 
 Commit:
