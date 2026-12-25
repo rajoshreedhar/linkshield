@@ -27,6 +27,7 @@ node_modules/
 frontend/.next/
 frontend/out/
 frontend/.vercel/
+frontend/next-env.d.ts
 *.tsbuildinfo
 
 # Datasets & Temporary ML Artifacts

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+frontend/
+ml/data/raw/
+ml/data/interim/
+ml/data/processed/
+.git/
