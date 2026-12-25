@@ -1420,10 +1420,10 @@ enabled. - High Risk: one optional call when enabled. - No API key: scan
 succeeds with fallback. - Provider timeout: scan succeeds with
 fallback. - Invalid provider output: scan succeeds with fallback.
 
-Definition of Done: - \[ \] Only flagged verdicts can trigger LLM. - \[
-\] Safe never triggers LLM. - \[ \] Prompt is SHAP-grounded. - \[ \] LLM
-cannot override classifier. - \[ \] No page content is invented. - \[ \]
-API key is optional. - \[ \] Fallback works and LLM failures do not
+Definition of Done: - \[x\] Only flagged verdicts can trigger LLM. - \[x\]
+Safe never triggers LLM. - \[x\] Prompt is SHAP-grounded. - \[x\] LLM
+cannot override classifier. - \[x\] No page content is invented. - \[x\]
+API key is optional. - \[x\] Fallback works and LLM failures do not
 break scans.
 
 Commit:
