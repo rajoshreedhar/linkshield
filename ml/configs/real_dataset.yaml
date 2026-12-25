@@ -1,0 +1,10 @@
+dataset_version: "linkshield-real-v1"
+seed: 42
+max_per_class: 5000
+output_path: "data/processed/real_urls.csv"
+feeds:
+  openphish_url: "https://openphish.com/feed.txt"
+  urlhaus_url: "https://urlhaus.abuse.ch/downloads/text_online/"
+  tranco_zip_url: "https://tranco-list.eu/top-1m.csv.zip"
+benign_urls_per_domain: 3
+note: "Real-world public phishing feeds + Tranco top domains with hard-negative paths. Raw datasets are gitignored and never committed."

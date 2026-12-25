@@ -23,7 +23,14 @@ To prevent domain-memorization shortcuts during evaluation, every URL is assigne
 
 ## Guidance for Real-World Retraining
 
-When replacing synthetic data with real collected datasets (e.g., PhishTank/OpenPhish/URLhaus + Tranco/Common Crawl):
-- Preserve the 4-column schema (`url`, `label`, `effective_entity`, `source`).
-- Run `ml/scripts/validate_dataset.py` to enforce zero nulls, zero duplicate URLs, and 100% `effective_entity` consistency.
-- Maintain strict `StratifiedGroupKFold` and an untouched group-disjoint final test partition.
+Use `ml/scripts/ingest_real_datasets.py` (configured via `ml/configs/real_dataset.yaml`) to ingest public phishing feeds (OpenPhish, URLhaus) and Tranco top domains expanded with realistic hard-negative paths (`/login`, `/docs`, `/account/settings`, `/search?q=...`):
+
+```bash
+cd ml
+python scripts/ingest_real_datasets.py --max-per-class 3000
+```
+
+- Preserves the 4-column schema (`url`, `label`, `effective_entity`, `source`).
+- Runs `validate_dataset()` to enforce zero nulls, zero duplicate URLs, and 100% `effective_entity` consistency.
+- Raw/processed real datasets are gitignored and never committed to Git.
+- Maintain strict `StratifiedGroupKFold` and an untouched group-disjoint final test partition when retraining.
