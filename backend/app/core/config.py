@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "gemini-2.0-flash"
     llm_timeout_seconds: float = 8.0
+    llm_max_tokens: int = 220
 
     @property
     def cors_origins(self) -> list[str]:

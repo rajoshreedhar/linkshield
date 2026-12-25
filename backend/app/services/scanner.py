@@ -10,8 +10,8 @@ from app.core.config import Settings
 from app.core.logging import redact_url_for_logging
 from app.core.model_loader import ModelBundle
 from app.core.security import validate_and_parse_url
+from app.explainers.llm_explainer import generate_gated_explanation
 from app.schemas.scan import (
-    Explanation,
     ExtractedFeatures,
     ModelScores,
     ScanMetadata,
@@ -41,13 +41,12 @@ def scan_url(raw_url: str, bundle: ModelBundle, settings: Settings) -> ScanRespo
         top_k=settings.shap_top_k,
     )
 
-    # Phase 3: zero-network core scanning; gated LLM explainer is wired in Phase 4.
-    explanation = Explanation(
-        status="not_required",
-        text=None,
-        provider=None,
+    explanation, llm_invoked = generate_gated_explanation(
+        verdict=verdict,
+        risk_probability=scores.ensemble_prob,
+        attributions=attributions,
+        settings=settings,
     )
-    llm_invoked = False
 
     latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
     scan_id = f"scan_{uuid.uuid4().hex[:12]}"
